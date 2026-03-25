@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<etablissement>
+    <activite>
+        <nom>Bowling</nom>
+        <quantite>6</quantite>
+        <unite>pistes</unite>
+    </activite>
+    <activite>
+        <nom>Billard</nom>
+        <quantite>4</quantite>
+        <unite>tables</unite>
+    </activite>
+    <activite>
+        <nom>Anniversaire</nom>
+        <quantite>1</quantite>
+        <unite>salle</unite>
+    </activite>
+</etablissement>

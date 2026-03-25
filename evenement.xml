@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<reservations>
+  <reservation>
+    <nom>YFYU</nom>
+    <prenom>vyuvh</prenom>
+    <email>jetest@gmail.com</email>
+    <tel>0638167985</tel>
+    <date>2026-02-27</date>
+    <heure>17:00</heure>
+    <chaussures>NON</chaussures>
+    <nb_personnes>4</nb_personnes>
+  </reservation>
+</reservations>

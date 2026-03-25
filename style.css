@@ -1,0 +1,348 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+/* --- CONFIGURATION GÉNÉRALE --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+background-color: #9b9292 !important;
+    color: #1e293b !important;
+    padding: 50px 20px;
+    line-height: 1.6;
+}
+
+/* REMONTER LES CARTES */
+.container {
+    margin-top: 20px !important; /* Ajuste ce chiffre pour coller plus ou moins à la bannière */
+    padding: 20px;
+}
+
+h1 { 
+    font-weight: 900; 
+    text-transform: uppercase; 
+    text-align: center; 
+    margin-bottom: 50px; 
+    letter-spacing: 2px; 
+    font-size: 3rem; 
+    color: #0f172a; 
+}
+
+/* --- GRILLE DES ACTIVITÉS --- */
+.activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 30px;
+}
+
+.activity-wrapper {
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.05));
+}
+
+.activity-wrapper:hover { transform: translateY(-10px); }
+
+.activity-card {
+    height: 350px;
+    border-radius: 25px 25px 0 0;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    background-color: #fff;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0; width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    padding: 20px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.card-title { font-size: 1.5rem; font-weight: 900; text-transform: uppercase; }
+
+/* BOUTONS ROUGES */
+.btn-reserve-red {
+    background: #ff3f34;
+    color: #141111 !important;
+    border: none;
+    padding: 18px;
+    border-radius: 0 0 25px 25px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: -2px; 
+    width: 100%;
+}
+
+.btn-reserve-red:hover { 
+    background: #e63027; 
+    box-shadow: 0 10px 20px rgba(255, 63, 52, 0.2); 
+}
+
+.btn-confirm {
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+/* --- MODAL (STEP 2) --- */
+.hidden { display: none; }
+
+.resa-modal {
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(250, 249, 249, 0.1);
+}
+
+.btn-back {
+    background: #edeef0;
+    border: 1px solid #6693ce;
+    color: #26282c !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+/* --- FORMULAIRE --- */
+label { 
+    display: block; 
+    margin-bottom: 10px; 
+    font-weight: 700; 
+    font-size: 0.9rem; 
+    color: #052149; 
+    text-transform: uppercase; 
+}
+
+input[type="text"], input[type="email"], input[type="tel"], select {
+    background: #d3cece !important;
+    border: 2px solid #394a5f !important;
+    color: #000000 !important;
+    padding: 15px;
+    border-radius: 12px;
+    width: 100%;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    font-family: 'Montserrat', sans-serif;
+}
+select option {
+    color: #000000 !important;
+}
+
+input:focus, select:focus { 
+    border-color: #ff3f34; 
+    background: #d1caca; 
+    outline: none; 
+}
+
+.input-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.section-title { 
+    margin: 30px 0 20px; 
+    color: #ff3f34; 
+    font-size: 1.2rem; 
+    font-weight: 900; 
+    border-bottom: 2px solid #f7f4f4;
+    padding-bottom: 10px;
+}
+
+/* --- CRÉNEAUX --- */
+.grid-creneaux {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.slot {
+    background: #f8fafc;
+    border: 2px solid #5d84aa;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 700;
+    color: #07080a;
+}
+
+.slot:hover { border-color: #ff3f34; color: #ff3f34; }
+.slot.selected { background: #ff3f34; border-color: #ff3f34; color: rgb(27, 26, 26); }
+
+.slot.full {
+    opacity: 0.3;
+    text-decoration: line-through;
+    pointer-events: none;
+    background: #e2e8f0;
+    border: 1px dashed #cbd5e1;
+}
+
+.prix-slot { font-size: 10px; }
+.ferme-msg { color: #ff4d4d; grid-column: 1/-1; font-weight: bold; }
+
+/* --- OPTIONS & TOTAL --- */
+.option-chaussures {
+    margin-bottom: 20px; 
+    padding: 15px; 
+    background: #111213; 
+    border-radius: 10px;
+}
+
+.label-checkbox {
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    cursor: pointer;
+}
+
+.label-checkbox input { width: 20px; height: 20px; }
+
+.total-box {
+    background: #130b0b !important; /* Fond rouge très léger */
+    padding: 15px; 
+    border-radius: 8px; 
+    border: 2px solid #ff3f34 !important; /* Bordure rouge Bowling bien épaisse */
+    margin-top: 10px; 
+    text-align: center;
+}
+
+.total-box strong { font-size: 18px; color: #1e293b; }
+.total-box span { color: #ff4d4d; }
+
+/* --- FOOTER PAIEMENT --- */
+.footer-paiement {
+    margin-top: 15px; 
+    padding: 10px; 
+    border-top: 1px solid rgba(255, 77, 77, 0.3); 
+    text-align: center; 
+}
+
+.warning-text {
+    margin-bottom: 5px; 
+    color: #ff4d4d; 
+    font-weight: bold; 
+    text-transform: uppercase; 
+    font-size: 11px; 
+    letter-spacing: 1px;
+}
+
+.modes-text { opacity: 0.8; font-size: 13px; color: #0b0c0e; }
+
+/* --- SUCCÈS --- */
+.success-screen {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    /* Fond gris plus soutenu pour casser le blanc */
+    background: #e2e8f0; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 1000;
+}
+
+.success-card {
+    background: #ffffff;
+    padding: 60px;
+    border-radius: 40px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+    /* Bordure plus grosse et imposante */
+    border: 8px solid #10b981; 
+    max-width: 550px;
+    width: 90%;
+}
+
+.success-icon {
+    width: 100px; 
+    height: 100px; 
+    background: #10b981;
+    color: white; 
+    font-size: 3rem; 
+    border-radius: 50%;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    margin: 0 auto 30px;
+    /* Ombre sous l'icône pour plus de relief */
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+/* Rappel de paiement en noir bien visible */
+.rappel-paiement-success { 
+    font-size: 15px; 
+    margin: 20px 0; 
+    color: #000000 !important; 
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Bouton Retour en noir également */
+.success-card .btn-reserve-red {
+    color: #000000 !important;
+    font-weight: 900;
+    margin-top: 20px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 600px) {
+    .input-group { grid-template-columns: 1fr; }
+    .resa-modal { padding: 20px; }
+    h1 { font-size: 2rem; }
+}
+
+/* FORCE LE COLLAGE EN HAUT */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.header-banner {
+    width: 100%;
+    height: 250px; /* Ajuste selon tes préférences */
+    background-size: cover;
+    background-position: center;
+    margin-top: 0 !important; /* Colle tout en haut */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reservation-summary {
+    background: #f8fafc; /* Fond gris très léger pour détacher le bloc */
+    border: 2px dashed #ff3f34; /* Bordure en pointillés rouge bowling */
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: left; /* Alignement à gauche pour plus de clarté */
+}
+
+.reservation-summary p {
+    margin: 5px 0;
+    color: #000000 !important; /* Texte bien noir */
+    font-size: 1.1rem;
+}
+
+.reservation-summary strong {
+    color: #ff3f34; /* Les intitulés en rouge pour le rappel visuel */
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
